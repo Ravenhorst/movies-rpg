@@ -1,0 +1,8 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Movies RPG · 3D Sandbox</title></head><body>
+<canvas id="view" tabindex="0" aria-label="3D testovací scéna"></canvas>
+<header><div class="eyebrow">VÝVOJOVÁ SCÉNA / <span id="version"></span></div><h1>3D Sandbox</h1><p>Test renderingu, kamery a pohybu.</p></header>
+<div id="stats" class="panel"><span id="fps">— FPS</span><span id="mode">3. osoba</span><span id="backend">WebGL</span></div>
+<div id="controls" class="panel"><div><b>W A S D</b> Pohyb &nbsp; <b>Shift</b> Běh</div><div><b>Pravé tlačítko + myš</b> Kamera &nbsp; <b>Kolečko</b> Zoom</div><div><b>C</b> Perspektiva &nbsp; <b>L</b> Světlo &nbsp; <b>F</b> Celá obrazovka</div></div>
+<aside class="panel" id="settings"><button id="camera">Změnit kameru</button><button id="light">Den / noc</button><label>Kvalita <select id="quality"><option value="high" selected>Vysoká</option><option value="medium">Střední</option><option value="low">Nízká</option></select></label></aside>
+<div id="loading"><div><div class="eyebrow">TECHNOLOGICKÝ PROTOTYP</div><h2 id="loadtitle">Načítám 3D engine…</h2><p id="loadtext">Inicializace lokální 3D scény.</p></div></div>
+<script type="module" src="/src/main.ts"></script></body></html>
