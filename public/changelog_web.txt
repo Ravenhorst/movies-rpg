@@ -1,0 +1,9 @@
+0.1.1
+- Izometrická kamera s plynulým zoomem a pohyb myší včetně obcházení překážek.
+- Sek mečem pravým tlačítkem i za pohybu; tři neútočící testovací nepřátelé, kteří po zásahu zmizí a znovu se objeví.
+- Hotbar s devíti sloty pro českou i anglickou klávesnici, první schopnost Fireball s detekcí zásahů.
+
+0.1.0
+- Vytvoření základního 3D prototypu RPG v Babylon.js.
+- Implementace pohybu postavy, kamery a dynamického osvětlení.
+- Příprava vývojového prostředí a sestavování hry pro Windows.

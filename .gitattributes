@@ -4,3 +4,5 @@
 *.png binary
 *.ogg binary
 *.wav binary
+version.txt text eol=lf
+changelog_web.txt text eol=lf

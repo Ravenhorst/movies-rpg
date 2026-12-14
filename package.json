@@ -1,6 +1,6 @@
 {
   "name": "movies-rpg",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Movies RPG - 3D technology sandbox",
   "author": "Movies RPG",
@@ -8,10 +8,12 @@
   "main": "desktop/main.cjs",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --open",
-    "check": "tsc --noEmit && node --check src/game.js && node --check desktop/main.cjs",
+    "check": "npm run check:release && tsc --noEmit && node --check src/game.js && node --check desktop/main.cjs && node --check src/navigation.js && node --check src/mouse-input.js && node --check src/player-motion.js && node --check src/combat.js && node --test tests/navigation.test.js tests/mouse-input.test.js tests/player-motion.test.js tests/combat.test.js",
     "build": "npm run check && vite build",
     "desktop": "npm run build && electron .",
-    "build:win": "npm run build && electron-builder --win portable --x64 --publish never"
+    "build:win": "npm run build && electron-builder --win portable --x64 --publish never",
+    "sync:release": "node tools/sync-release.mjs",
+    "check:release": "node tools/sync-release.mjs --check"
   },
   "devDependencies": {
     "@babylonjs/core": "8.0.0",

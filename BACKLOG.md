@@ -5,4 +5,8 @@
 - [ ] Ověřit desktopovou aplikaci a přenosné EXE na Windows.
 - [ ] Po schválení postupně převést sandbox na modulární TypeScript.
 - [ ] Po schválení vybrat grafický směr a kvalitní testovací model s animací.
-- [ ] První commit a push do movies-rpg po souhlasu uživatele.
+- [x] První commit do movies-rpg (0.1.0, potvrzeno uživatelem).
+- [x] Prototyp izometrického ovládání a vizuálního seku (0.1.1, zdrojový kód).
+- [ ] Lokálně ověřit pohyb, zoom, animaci a kompatibilitu externí Git automatiky.
+- [x] Prototyp statických nepřátel, zásahů a hotbaru s Fireballem (zdrojový kód, 0.1.1).
+- [ ] Lokálně ověřit grafiku, zásahy, respawn a hotbar při pohybu na CZ/EN klávesnici.
