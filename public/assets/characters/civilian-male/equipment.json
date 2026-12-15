@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "rig": "Hero | game skeleton",
+  "body": "Hero - MPFB anatomical base",
+  "active": {
+    "chest": "civilian_black_tshirt",
+    "legs": "civilian_charcoal_cargo",
+    "feet": "civilian_black_sneakers",
+    "hair": "brown_ponytail",
+    "beard": "brown_short_full_beard",
+    "eyes": "blue_eyes",
+    "brows": "brown_brows"
+  },
+  "items": {
+    "civilian_black_tshirt": {
+      "slot": "chest",
+      "objects": [
+        "Hero | T-shirt"
+      ],
+      "body_masks": []
+    },
+    "civilian_charcoal_cargo": {
+      "slot": "legs",
+      "objects": [
+        "Hero | tailored shorts",
+        "Hero | front pocket -1",
+        "Hero | rear pocket -1",
+        "Hero | front pocket 1",
+        "Hero | rear pocket 1",
+        "Hero | fly seam",
+        "Hero | fitted cargo pocket L",
+        "Hero | fitted cargo pocket L | seam",
+        "Hero | cargo flap L",
+        "Hero | cargo flap L | seam",
+        "Hero | fitted cargo pocket R",
+        "Hero | fitted cargo pocket R | seam",
+        "Hero | cargo flap R",
+        "Hero | cargo flap R | seam"
+      ],
+      "body_masks": [
+        "Equip | hide skin inside shorts"
+      ]
+    },
+    "civilian_black_sneakers": {
+      "slot": "feet",
+      "objects": [
+        "Hero | sneaker sole L",
+        "Hero | sneaker upper L",
+        "Hero | eyestay L-1",
+        "Hero | eyestay L1",
+        "Hero | toe cap seam L",
+        "Hero | crossed lace L0-1",
+        "Hero | crossed lace L01",
+        "Hero | crossed lace L1-1",
+        "Hero | crossed lace L11",
+        "Hero | crossed lace L2-1",
+        "Hero | crossed lace L21",
+        "Hero | crossed lace L3-1",
+        "Hero | crossed lace L31",
+        "Hero | sneaker sidewall L",
+        "Hero | sneaker side overlay L-1",
+        "Hero | sneaker side overlay L1",
+        "Hero | padded collar L",
+        "Hero | ankle sock L",
+        "Hero | sneaker sole R",
+        "Hero | sneaker upper R",
+        "Hero | eyestay R-1",
+        "Hero | eyestay R1",
+        "Hero | toe cap seam R",
+        "Hero | crossed lace R0-1",
+        "Hero | crossed lace R01",
+        "Hero | crossed lace R1-1",
+        "Hero | crossed lace R11",
+        "Hero | crossed lace R2-1",
+        "Hero | crossed lace R21",
+        "Hero | crossed lace R3-1",
+        "Hero | crossed lace R31",
+        "Hero | sneaker sidewall R",
+        "Hero | sneaker side overlay R-1",
+        "Hero | sneaker side overlay R1",
+        "Hero | padded collar R",
+        "Hero | ankle sock R"
+      ],
+      "body_masks": [
+        "Equip | hide feet inside sneakers"
+      ]
+    },
+    "brown_ponytail": {
+      "slot": "hair",
+      "objects": [
+        "Hero | fitted tied hair base",
+        "Hero | swept-back locks",
+        "Hero | soft hairline roots",
+        "Hero | gathered ponytail core",
+        "Hero | ponytail lock 00",
+        "Hero | ponytail lock 01",
+        "Hero | ponytail lock 02",
+        "Hero | ponytail lock 03",
+        "Hero | ponytail lock 04",
+        "Hero | ponytail lock 05",
+        "Hero | ponytail lock 06",
+        "Hero | ponytail lock 07",
+        "Hero | ponytail lock 08",
+        "Hero | ponytail lock 09",
+        "Hero | ponytail lock 10",
+        "Hero | ponytail lock 11",
+        "Hero | ponytail lock 12",
+        "Hero | ponytail lock 13",
+        "Hero | ponytail lock 14",
+        "Hero | ponytail lock 15",
+        "Hero | ponytail lock 16",
+        "Hero | ponytail lock 17",
+        "Hero | ponytail lock 18",
+        "Hero | ponytail tie"
+      ],
+      "body_masks": []
+    },
+    "brown_short_full_beard": {
+      "slot": "beard",
+      "objects": [
+        "Hero | short full beard strands"
+      ],
+      "body_masks": []
+    },
+    "blue_eyes": {
+      "slot": "eyes",
+      "objects": [
+        "Hero | eye R",
+        "Hero | eye L"
+      ],
+      "body_masks": []
+    },
+    "brown_brows": {
+      "slot": "brows",
+      "objects": [
+        "Hero | fine eyebrow 1",
+        "Hero | fine eyebrow -1"
+      ],
+      "body_masks": []
+    }
+  },
+  "notes": "Blender authoring registry only. New items need fitting and skin weights. GLB runtime swapping is not yet implemented."
+}

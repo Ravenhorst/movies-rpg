@@ -11,3 +11,9 @@
 #hotbar svg{width:30px;height:30px;max-width:100%;margin-top:5px;filter:drop-shadow(0 0 5px #ff761b80);}
 @media(max-width:1250px){#controls{bottom:105px}#settings{bottom:105px}}
 @media(max-width:520px){#hotbar{gap:2px;padding:4px;bottom:22px;width:calc(100vw - 20px)}#hotbar .hotbar-slot{flex:1;height:42px;width:auto;padding:3px}#hotbar svg{width:24px;height:24px}#controls{bottom:86px}#settings{bottom:174px}}
+
+#settings{width:274px;justify-content:space-between}
+#settings .brightness{display:flex;align-items:center;gap:8px;width:100%}
+#brightness{min-width:0;flex:1;accent-color:#ffb561;cursor:pointer}
+#brightnessValue{width:46px;text-align:right;font-variant-numeric:tabular-nums}
+#light[aria-pressed=true]{color:#ffcb88;border-color:#ffc278}

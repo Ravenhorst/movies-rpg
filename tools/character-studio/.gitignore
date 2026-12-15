@@ -1,0 +1,23 @@
+# Movies RPG: character studio — local working files only
+/reference/
+/baseline/
+/backup/
+/delivery/
+/experiments/
+/generator/vystup/
+/vystup/
+__pycache__/
+*.py[cod]
+*.blend
+*.blend[0-9]*
+*.zip
+*.log
+*.tmp
+*.png
+*.webp
+*.jpg
+*.jpeg
+*.exr
+*.glb
+*.gltf
+*.bin

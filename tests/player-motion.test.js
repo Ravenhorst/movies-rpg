@@ -37,3 +37,23 @@ test('attack alone does not move an idle character',()=>{
 test('collision still stops movement during an attack',()=>{
   const {motion,position,tick}=fixture((x)=>x>.3);motion.onButtons(3,3);tick(5);assert.ok(position.x<=.3);assert.ok(position.x>0);
 });
+test('held mouse follows the exact current goal every frame on clear ground',()=>{
+ const position={x:0,z:0};let goal={x:5,z:0},calls=0;
+ const motion=createPlayerMotion({position,pickGround:()=>goal,findRoute:()=>{calls++;return[];},blocked:()=>false,clear:()=>true});
+ motion.onButtons(1,1);motion.update(.016);const x=position.x;goal={x,z:5};motion.update(.016);
+ assert.equal(position.x,x);assert.ok(position.z>0);assert.equal(calls,0);
+});
+test('mouse release captures final valid target and stops tracking subsequent cursor movement',()=>{
+ const position={x:0,z:0};let goal={x:5,z:0};
+ const m=createPlayerMotion({position,pickGround:()=>goal,findRoute:()=>[],blocked:()=>false,clear:()=>true});
+ m.onButtons(1,1);goal={x:0,z:2};m.onButtons(0,0);goal={x:5,z:5};for(let i=0;i<60;i++)m.update(.05);
+ assert.equal(position.x,0);assert.ok(Math.abs(position.z-2)<.03);
+});
+test('slow render frame uses movement budget without tunnelling through thin obstacles',()=>{
+ const position={x:0,z:0};const m=createPlayerMotion({position,pickGround:()=>({x:5,z:0}),findRoute:(_a,b)=>[b],blocked:x=>x>.18&&x<.30});
+ m.onButtons(1,1);m.update(.15);assert.ok(position.x<=.18&&position.x>0);
+});
+test('holding near own feet stops without accumulating a stale destination',()=>{
+ const position={x:0,z:0};let goal={x:3,z:0};const m=createPlayerMotion({position,pickGround:()=>goal,findRoute:()=>[],blocked:()=>false,clear:()=>true});
+ m.onButtons(1,1);m.update(.02);goal={...position};assert.equal(m.update(.02).moved,0);
+});

@@ -10,3 +10,9 @@
 - [ ] Lokálně ověřit pohyb, zoom, animaci a kompatibilitu externí Git automatiky.
 - [x] Prototyp statických nepřátel, zásahů a hotbaru s Fireballem (zdrojový kód, 0.1.1).
 - [ ] Lokálně ověřit grafiku, zásahy, respawn a hotbar při pohybu na CZ/EN klávesnici.
+- [x] Schválen vzhled civilního hrdiny (lokální model Codexu, export zatím nedodán).
+- [x] Připravena adresářová struktura a GLB loader s fallbackem; jednotkové testy adaptéru.
+- [ ] Vložit a ověřit skutečný hero.glb, jeho materiály, orientaci, podlahu a výkon ve hře i EXE.
+- [x] Podle skutečného výpisu kostry přidán procedurální idle, chůze/běh, slash/cast (zdrojový kód a matematické testy).
+- [ ] Vizuálně ověřit skutečné animace ve hře, průniky oděvu, skluz a natočení chodidel.
+- [ ] Uchycení samostatného meče ke skutečné kostře, úchop prstů, zásah, smrt a runtime modulární výstroj.

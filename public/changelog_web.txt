@@ -1,9 +1,22 @@
+0.1.2
+- Nová kamenná síň s osmi loučemi, velkým ohništěm a poletujícími jiskrami.
+- Kameru lze otáčet tažením se stisknutým kolečkem nebo pomocí Shift + kolečko.
+- Jas místnosti lze nastavit posuvníkem. Hra si nastavení pamatuje.
+- Nový model hrdiny má černé tričko s logem ducha a kovový meč.
+- Hrdina přirozeněji běhá, švihá mečem a sesílá Fireball i za pohybu.
+- Síní pomalu procházejí tři neútočící postavy v modrých kšiltovkách a kožených bundách.
+- Při chůzi hlídek se nohavice správně ohýbají v kolenou a ruce míjejí stehna.
+- Hrdina přesněji sleduje kurzor a při nižší snímkové frekvenci se pohybuje plynuleji.
+- Opraveno zaseknutí při načítání síně na některých grafických kartách.
+- Při oddálení kamery už se na zádech hrdiny nezobrazuje čára.
+
 0.1.1
-- Izometrická kamera s plynulým zoomem a pohyb myší včetně obcházení překážek.
-- Sek mečem pravým tlačítkem i za pohybu; tři neútočící testovací nepřátelé, kteří po zásahu zmizí a znovu se objeví.
-- Hotbar s devíti sloty pro českou i anglickou klávesnici, první schopnost Fireball s detekcí zásahů.
+- Izometrická kamera, zoom a pohyb myší.
+- Útok mečem za pohybu.
+- Testovací nepřátelé s respawnem.
+- Hotbar (1-9) s podporou CZ/EN klávesnice.
+- Nová schopnost Fireball.
 
 0.1.0
-- Vytvoření základního 3D prototypu RPG v Babylon.js.
-- Implementace pohybu postavy, kamery a dynamického osvětlení.
-- Příprava vývojového prostředí a sestavování hry pro Windows.
+- Základní 3D prototyp RPG v Babylon.js.
+- Vývojové prostředí a desktopové sestavení pro Windows.

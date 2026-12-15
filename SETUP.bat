@@ -3,11 +3,7 @@ setlocal
 cd /d "%~dp0"
 where node >nul 2>nul || goto missing
 where npm >nul 2>nul || goto missing
-if exist package-lock.json (
-  call npm ci
-) else (
-  call npm install
-)
+call npm install
 if errorlevel 1 goto failed
 echo Setup OK.
 if /i not "%~1"=="--quiet" pause

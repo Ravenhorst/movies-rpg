@@ -1,0 +1,1 @@
+Character Studio v tomto archivu obsahuje starší V14. Existující lokální verzi od Codexu nepřepisuj. Aktuální exportní zadání je v kořenovém START_CODEX.txt.

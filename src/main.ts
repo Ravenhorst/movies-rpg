@@ -6,6 +6,7 @@ if (versionLabel) versionLabel.textContent = version;
 async function boot() {
   try {
     const engine = await import('@babylonjs/core');
+    await import('@babylonjs/loaders/glTF');
     await startGame(engine);
   } catch (error) {
     console.error(error);

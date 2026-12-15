@@ -1,0 +1,1 @@
+Pracuj pouze na schváleném skutečném modelu a jeho exportu. Přečti kořenový AGENTS.md, START_CODEX.txt a aktuální úvod Character Studio AGENTS.md. Přiložený V14 je záloha, ne aktuální schválený model.

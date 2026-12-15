@@ -32,3 +32,26 @@ export function bindMouseInput(canvas, {onCursor, onButtons, onReset}, win=windo
   doc.addEventListener('visibilitychange',()=>{if(doc.hidden) reset();});
   canvas.addEventListener('contextmenu', e=>e.preventDefault());
 }
+
+export function bindOrbit(canvas,rotate,win=window){
+ let drag=null;
+ const stop=()=>{drag=null;canvas.style.cursor='';};
+ const track=e=>{
+  if(e.pointerType!=='mouse')return;
+  if(!(e.buttons&4)){if(drag)stop();return;}
+  if(!drag&&e.target===canvas){
+   drag={id:e.pointerId,x:e.clientX};
+   canvas.setPointerCapture?.(e.pointerId);
+   canvas.style.cursor='grabbing';
+  }
+  if(drag?.id!==e.pointerId)return;
+  e.preventDefault();
+  rotate((drag.x-e.clientX)*.009);
+  drag.x=e.clientX;
+ };
+ for(const name of ['pointerdown','pointermove','pointerup'])win.addEventListener(name,track,{capture:true,passive:false});
+ for(const name of ['pointercancel','blur'])win.addEventListener(name,stop);
+ canvas.addEventListener('lostpointercapture',stop);
+ for(const name of ['mousedown','auxclick'])canvas.addEventListener(name,e=>{if(e.button===1)e.preventDefault();});
+}
+

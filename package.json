@@ -1,6 +1,6 @@
 {
   "name": "movies-rpg",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Movies RPG - 3D technology sandbox",
   "author": "Movies RPG",
@@ -8,7 +8,7 @@
   "main": "desktop/main.cjs",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --open",
-    "check": "npm run check:release && tsc --noEmit && node --check src/game.js && node --check desktop/main.cjs && node --check src/navigation.js && node --check src/mouse-input.js && node --check src/player-motion.js && node --check src/combat.js && node --test tests/navigation.test.js tests/mouse-input.test.js tests/player-motion.test.js tests/combat.test.js",
+    "check": "npm run check:release && tsc --noEmit && node --check src/game.js && node --check desktop/main.cjs && node --check src/navigation.js && node --check src/mouse-input.js && node --check src/cursor-ground.js && node --check tools/hero-rig-report.mjs && node --check src/player-motion.js && node --check src/combat.js && node --check src/characters/hero.js && node --check src/characters/hero-geometry.js && node --check src/characters/hero-rig-animation.js && node --check src/characters/hero-model.js && node --check desktop/bundle-path.cjs && node --test",
     "build": "npm run check && vite build",
     "desktop": "npm run build && electron .",
     "build:win": "npm run build && electron-builder --win portable --x64 --publish never",
@@ -20,7 +20,8 @@
     "vite": "7.3.1",
     "typescript": "5.8.3",
     "electron": "44.12.2",
-    "electron-builder": "26.18.0"
+    "electron-builder": "26.18.0",
+    "@babylonjs/loaders": "8.0.0"
   },
   "build": {
     "appId": "local.moviesrpg.game",
@@ -32,6 +33,7 @@
     "files": [
       "dist/**/*",
       "desktop/main.cjs",
+      "desktop/bundle-path.cjs",
       "package.json"
     ],
     "win": {
