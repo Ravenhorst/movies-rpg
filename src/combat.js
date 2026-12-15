@@ -56,27 +56,32 @@ export function firstProjectileHit(a,b,enemies,colliders) {
   for(const enemy of enemies){if(!enemy.alive)continue;const t=segmentCircleTime(a,b,enemy,ENEMY_RADIUS+.15);if(t!==null&&(!hit||t<hit.t))hit={t,enemy};}
   return hit;
 }
-export function createCombat({spawnPoints,colliders=[],onEnemyChange=()=>{},onProjectileChange=()=>{}}) {
+export function createCombat({spawnPoints,spawnLimit=Infinity,guest=()=>null,onGuestHit=()=>{},colliders=[],onEnemyChange=()=>{},onProjectileChange=()=>{}}) {
   const enemies=spawnPoints.map((p,id)=>({id,x:p.x,z:p.z,alive:true,respawn:0}));
+  let spawned=enemies.length,defeated=0;
   const projectiles=[];
-  function defeat(enemy){if(!enemy.alive)return;enemy.alive=false;enemy.respawn=RESPAWN_DELAY;onEnemyChange(enemy);}
-  function slash(origin,yaw){for(const e of enemies)if(swordHits(origin,yaw,e,colliders))defeat(e);}
+  function defeat(enemy){if(!enemy.alive)return;enemy.alive=false;defeated++;enemy.respawn=RESPAWN_DELAY;onEnemyChange(enemy);}
+  function slash(origin,yaw){
+    const target=guest();
+    if(target&&swordHits(origin,yaw,target,colliders))onGuestHit();
+    for(const e of enemies)if(swordHits(origin,yaw,e,colliders))defeat(e);}
   function cast(origin,aim,yaw){
     const dir=fireballDirection(origin,aim,yaw);
     const p={x:origin.x,z:origin.z,dx:dir.x,dz:dir.z,age:0};
     projectiles.push(p);onProjectileChange(p,'spawn');return p;
   }
   function update(dt,player){
-    for(const enemy of enemies){if(enemy.alive)continue;enemy.respawn-=dt;if(enemy.respawn<=0&&Math.hypot(enemy.x-player.x,enemy.z-player.z)>.85){enemy.alive=true;onEnemyChange(enemy);}}
+    for(const enemy of enemies){if(spawned>=spawnLimit)break;if(enemy.alive)continue;enemy.respawn-=dt;if(enemy.respawn<=0&&Math.hypot(enemy.x-player.x,enemy.z-player.z)>.85){spawned++;enemy.alive=true;onEnemyChange(enemy);}}
     for(let i=projectiles.length-1;i>=0;i--){const p=projectiles[i], step=Math.max(0,Math.min(dt,FIREBALL_LIFETIME-p.age));
       const next={x:p.x+p.dx*FIREBALL_SPEED*step,z:p.z+p.dz*FIREBALL_SPEED*step};
-      const hit=firstProjectileHit(p,next,enemies,colliders);
-      if(hit){p.x+=(next.x-p.x)*hit.t;p.z+=(next.z-p.z)*hit.t;if(hit.enemy)defeat(hit.enemy);}
+      const target=guest();
+      const hit=firstProjectileHit(p,next,target?[...enemies,target]:enemies,colliders);
+      if(hit){p.x+=(next.x-p.x)*hit.t;p.z+=(next.z-p.z)*hit.t;if(target&&hit.enemy===target)onGuestHit();else if(hit.enemy)defeat(hit.enemy);}
       else{p.x=next.x;p.z=next.z;}
       p.age+=step;
-      if(hit||p.age>=FIREBALL_LIFETIME-1e-8){projectiles.splice(i,1);onProjectileChange(p,'remove');}
+      if(hit||p.age>=FIREBALL_LIFETIME-1e-8){projectiles.splice(i,1);onProjectileChange(p,'remove',hit);}
       else onProjectileChange(p,'move');
     }
   }
-  return {enemies,projectiles,slash,cast,update};
+  return {get defeated(){return defeated;},enemies,projectiles,slash,cast,update};
 }

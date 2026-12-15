@@ -43,10 +43,10 @@ export function createPlayerMotion({position, pickGround, findRoute, blocked, cl
     if((pressed&2)&&attackTime<0)beginAttack();
   }
   function reset(){moveHeld=false;attackHeld=false;route=[];lastGoal=null;direct=false;replan=0;}
-  function update(dt) {
+  function update(dt,allowAttack=true) {
     replan-=dt;
     if(attackTime>=0){attackTime+=dt;if(attackTime>=ATTACK_DURATION)attackTime=-1;}
-    if(attackTime<0&&attackHeld)beginAttack();
+    if(attackTime<0&&attackHeld&&allowAttack)beginAttack();
     if(moveHeld)track(pickGround());
     let moved=0,budget=SPEED*dt,heading=null;
     while(route.length&&budget>1e-8){

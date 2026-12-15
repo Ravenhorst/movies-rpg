@@ -1,4 +1,21 @@
 # Changelog
+## 0.1.3 – úvod tech dema
+- Po konci dema se dá objevit tajný závěr s Davidem.
+- Web Audio přednačítá 31 OGG. Kroky vycházejí z uražené vzdálenosti, zásahy a dopady z kolizí. Světlo čepele se při zasouvání ztlumí bez změny seznamu světel ve scéně.
+- Přibyly zvuky soubojů, kroků a ohňů, hudba v úvodu a znělka při příchodu Davida. Demo lze spustit bez zvuků a během hry zvuk ikonou reproduktoru vypnout i zapnout.
+- Světelný meč bzučí a při kontaktu se zdí prská. Přepínání čepele je plynulejší.
+- Načítání doprovázejí narážky na filmy a seriály z 80. let.
+- BÉČKO: THE RPG má nové logo a přepracované úvodní menu s tlačítkem Spustit demo.
+- Po kliknutí na Spustit demo ukazuje pruh pod logem průběh načítání. Rozhovor začne až po přípravě portrétů a 3D scény.
+- Hotbar má nové ikony. Plameny loučí jsou užší a při dotyku světelné čepele se zdí vzniká žhavá stopa, která postupně černá.
+- Hrdina mění výbavu u pasu a při pohybu se mu pohupuje culík. Čepel s bílým jádrem a volitelnou barvou záře se vysouvá, zasouvá a při švihu nechává bílou stopu.
+- Hrdina začíná se světelným mečem. Na hotbaru je hod plechovkou piva (1), meč (2), světelný meč (3) a pálka (4).
+- Nad ovládáním jasu si vyberete barvu světelného meče. Hra si ji zapamatuje.
+- Výchozí jas je 30 %. Kárům ve tmě rudě svítí oči.
+- Po každém poraženém Károvi zůstane krátký červený obláček. Po desátém přijde David od dveří. Po rozhovoru lze dál procházet síní nebo se tlačítkem Ukončit hru vrátit do menu.
+- Počítadlo v rohu ukazuje postup a tlačítko Spustit demo se při najetí zvýrazní.
+- Menu s logem, dialogy z intro.json a portréty tří postav. Pozastavení simulace a vstupů do potvrzení hrdinovy repliky.
+
 ## 0.1.2 – stylizovaný hrdina a modulární základ
 - Potisk na hrudi hrdiny používá druhou sadu UV souřadnic. Jednotné mapování zad odstraňuje čáru při oddálení kamery.
 - Tři hlídky sdílejí model NPC 01 V4 z npc01.glb a mají samostatné kostry a trasy. Opraveny váhy nohavic a pohyb paží. Po porážce se hlídky znovu objeví.

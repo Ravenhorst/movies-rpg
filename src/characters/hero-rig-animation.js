@@ -93,7 +93,7 @@ export function actionWeights(attackTime,castTime){
  const cast=castTime>=0&&castTime<.4?Math.sin(Math.PI*castTime/.4):0;
  return {attack,slash,cast};
 }
-export function poseFrame(rig,{phase=0,weight=0,time=0,attackTime=-1,castTime=-1,attackOffset=0,castOffset=0,run=1,patrol=false,equipped=false}={}){
+export function poseFrame(rig,{phase=0,weight=0,time=0,attackTime=-1,castTime=-1,attackOffset=0,castOffset=0,run=1,drawWeight=0,lift=0,snapTime=-1,patrol=false,equipped=false}={}){
  const {rest,local,length}=rig,posed=new Map(),output={};
  function parent(n){const p=local.get(n).parent;return p?posed.get(p):{p:[0,0,0],q:I};}
  function set(n,q=local.get(n).q,t=local.get(n).t){const p=parent(n),w={p:add(p.p,rotate(p.q,t)),q:unit(qmul(p.q,q))};posed.set(n,w);output[n]={q:unit(q),t:[...t]};return w;}
@@ -117,7 +117,7 @@ export function poseFrame(rig,{phase=0,weight=0,time=0,attackTime=-1,castTime=-1
  for(const [n,f] of [['spine_01',.24],['spine_02',.30],['spine_03',.46]]){
   const p=parent(n),base=qmul(p.q,local.get(n).q);worldRotation(n,qmul(axis(Y,torsoYaw*f),qmul(axis(X,lean*f),base)));
  }
- for(const n of ['neck_01','head']){const p=parent(n),base=qmul(p.q,local.get(n).q);worldRotation(n,qmul(axis(Y,-torsoYaw*.18),qmul(axis(X,-lean*.27),base)));}
+ for(const n of ['neck_01','head']){const p=parent(n),base=qmul(p.q,local.get(n).q);worldRotation(n,qmul(axis(Y,-torsoYaw*.18),qmul(axis(X,-lean*.27-lift*.5),base)));}
  for(const [s,sign,offset] of [['l',1,0],['r',-1,.5]]){
   const thigh='thigh_'+s,calf='calf_'+s,foot='foot_'+s,ball='ball_'+s;
   const gait=sampleGait(phase+offset,w,stepLength,run),target=add(rest.get(foot).p,[-sign*(.09+.046*run)*w,gait.lift,gait.z]);
@@ -141,6 +141,8 @@ export function poseFrame(rig,{phase=0,weight=0,time=0,attackTime=-1,castTime=-1
    if(equipped){
     handTarget=add(shoulder,[-.14,-.43+.12*w,.17+w*(.035-.135*swing)]);
     pole=[-.5,-.4,-1];
+    handTarget=mix(handTarget,add(origin('pelvis'),[-.245,.075,.035]),drawWeight);
+    pole=mix(pole,[-.85,.05,-1],drawWeight);
    }
    // The wrist traces a curved screen silhouette rather than a straight chord.
    const arc=-1.24+2.18*slash;
@@ -151,7 +153,21 @@ export function poseFrame(rig,{phase=0,weight=0,time=0,attackTime=-1,castTime=-1
    handTarget=mix(handTarget,add(shoulder,[.135,-.30,.26-.36*turn]),attack);
    pole=mix(pole,[.6,-.7,-1],attack);
   }
-  if(s==='l'&&cast>0){handTarget=mix(handTarget,add(shoulder,rotate(axis(Y,castYaw),[.13,-.11,.45])),cast);pole=mix(pole,[1,-.5,-.3],cast);}
+  if(s==='l'&&castTime>=0){
+   const wind=smooth(castTime/.18),release=smooth((castTime-.18)/.16);
+   const follow=smooth((castTime-.34)/.3);
+   const target=mix([.19,.25,-.16],[.09,.08,.56],release);
+   target[1]+=.14*Math.sin(Math.PI*release)-.34*follow;
+   handTarget=mix(handTarget,add(shoulder,rotate(axis(Y,castYaw),target)),wind*(1-follow));
+   pole=mix(pole,[1,-.35,-.3],wind*(1-follow));
+  }
+  // Raise the right wrist, pinch, then flick the middle finger into the palm.
+  const raised=s==='r'?smooth(snapTime/.65)*(1-smooth((snapTime-1.18)/.68)):0;
+  const flick=smooth((snapTime-.83)/.075);
+  if(raised){
+   handTarget=mix(handTarget,add(shoulder,[-.19-.08*flick,.135-.045*flick,.205]),raised);
+   pole=mix(pole,[-.6,-1,.18],raised);
+  }
   const arm=solveLimb(shoulder,handTarget,pole,length(upper,lower),length(lower,hand));
   aim(upper,lower,sub(arm.joint,shoulder));
   aim(lower,hand,sub(arm.end,origin(lower)));
@@ -163,27 +179,33 @@ export function poseFrame(rig,{phase=0,weight=0,time=0,attackTime=-1,castTime=-1
    set(lower,qmul(output[lower].q,twist));
    const restHand=local.get(hand).q;
    const relaxed=unit([0,restHand[1],0,restHand[3]]);
-   if(!attack)set(hand,relaxed);
+   if(drawWeight>0){
+    const target=propRotation(-.22,-1.14,0);
+    const stow=qmul(inv(posed.get(lower).q),qmul(target,inv(propGrip.q)));
+    set(hand,unit(mix(relaxed,dot(relaxed,stow)<0?mul(stow,-1):stow,drawWeight)));
+   }else if(!attack)set(hand,relaxed);
    else{
     const trail=smooth((attackTime-.157)/.205);
     const target=propRotation(attackYaw-1.42+2.7*trail,.84-1.33*trail,-.27-.42*trail);
     const action=qmul(inv(posed.get(lower).q),qmul(target,inv(propGrip.q)));
     set(hand,unit(mix(relaxed,dot(relaxed,action)<0?mul(action,-1):action,attack)));
    }
-  }else set(hand);
+  }else if(raised)set(hand,qmul(local.get(hand).q,axis(Y,raised*(.42-.62*flick))));
+  else set(hand);
   for(const [bone,angle] of thumb){
    const n=bone+'_'+s;
    if(!local.has(n))continue;
    const base=local.get(n).q;
    const opposition=bone==='thumb_01'?qmul(base,axis([0,0,1],-.12)):base;
-   set(n,holding?qmul(opposition,axis(X,angle)):base);
+   set(n,holding?qmul(opposition,axis(X,angle)):raised?qmul(base,axis(X,raised*angle*(1.55-flick))):base);
   }
-  const curl=w*run*(s==='l'?1-cast:1-attack);
+  const curl=s==='l'&&castTime>=0? .7*(1-smooth((castTime-.25)/.07)):w*run*(s==='l'?1-cast:1-attack);
   for(const [bone,angle] of fingers){
    const n=bone+'_'+s;
    if(!local.has(n))continue;
    const joint=Number(bone.at(-1));
-   const flex=holding?[0,.84,.98,.46][joint]:angle*curl;
+   const pinch=bone.startsWith('middle') ? .78+.85*flick : bone.startsWith('index') ? .36 : 1.55;
+   const flex=raised?angle*raised*pinch:holding?[0,.84,.98,.46][joint]:angle*curl;
    const base=local.get(n).q;
    const aligned=holding&&joint===1?qmul(base,axis(Y,.22)):base;
    set(n,qmul(aligned,axis(X,flex)));
@@ -209,7 +231,7 @@ export function proceduralRigController(container,config={}){
  for(const group of container.animationGroups??[])group.stop();
  const worldHeight=config.height??1.82;const rigHeight=rig.rest.get('head').p[1]+.20;const scale=config.fitScale??worldHeight/rigHeight;
  let phase=0,weight=0,time=0,run=0;
- return {mode:'procedural',clips:{},update({patrol=false,equipped=false,moving=false,moved=0,dt=0,attackTime=-1,castTime=-1,attackOffset=0,castOffset=0}={}){
+ return {mode:'procedural',clips:{},update({drawWeight=0,lift=0,snapTime=-1,patrol=false,equipped=false,moving=false,moved=0,dt=0,attackTime=-1,castTime=-1,attackOffset=0,castOffset=0}={}){
   dt=clamp(Number.isFinite(dt)?dt:0,0,.15);time+=dt;
   const speed=dt>0?Math.max(0,moved)/dt:0;
   // Start at the requested cadence. Blend the pose, not a flurry of short steps.
@@ -217,7 +239,7 @@ export function proceduralRigController(container,config={}){
   if(moving)run=weight<.03?effort:run+(effort-run)*(1-Math.exp(-dt*9));
   phase=(phase+Math.max(0,moved)/(cycleLength(run)*scale))%1;
   weight+=(Number(moving)-weight)*(1-Math.exp(-dt*12));
-  const pose=poseFrame(rig,{phase,weight,time,attackTime,castTime,attackOffset,castOffset,run,patrol,equipped});
+  const pose=poseFrame(rig,{phase,weight,time,attackTime,castTime,attackOffset,castOffset,run,drawWeight,lift,snapTime,patrol,equipped});
   for(const [name,{q,t}] of Object.entries(pose)){const node=nodes.get(name);node.rotationQuaternion.set(...q);node.position.set(...t);}
  },stop(){for(const [name,r] of rig.local){const n=nodes.get(name);n.rotationQuaternion.set(...r.q);n.position.set(...r.t);}}};
 }

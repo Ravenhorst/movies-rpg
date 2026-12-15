@@ -42,13 +42,13 @@ export async function readHeroConfig(base,fetcher=globalThis.fetch) {
   try {const response=await fetcher(new URL('hero.config.json',base));if(response.ok)return heroConfig(await response.json());}catch(error){console.warn('Hero config unavailable:',error);}
   return heroConfig();
 }
-export async function loadApprovedHero(B,scene,player,shadows,{base=new URL(HERO_DIRECTORY,document.baseURI),load=B.SceneLoader.LoadAssetContainerAsync.bind(B.SceneLoader),fetcher=globalThis.fetch,copyCount=0,filename='hero.glb',config:settings}={}) {
+export async function loadApprovedHero(B,scene,player,shadows,{base=new URL(HERO_DIRECTORY,document.baseURI),load=B.SceneLoader.LoadAssetContainerAsync.bind(B.SceneLoader),fetcher=globalThis.fetch,copyCount=0,onProgress,filename='hero.glb',config:settings}={}) {
   let container, pivot, offset, roots=[];const casters=[],copies=[];
   const previousCamera=scene.activeCamera;
   try {
     const config=settings??await readHeroConfig(base,fetcher);
     // Import self-contained GLB. Keep it detached until validation succeeds.
-    container=await load(base.href,filename,scene,undefined,'.glb');
+    container=await load(base.href,filename,scene,onProgress,'.glb');
     const meshes=container.meshes.filter(m=>m.getTotalVertices()>0);
     if(!meshes.length)throw new Error('GLB contains no visible mesh geometry');
     // A character export should not replace scene cameras or lights.

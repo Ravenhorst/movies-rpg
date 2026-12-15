@@ -89,3 +89,16 @@ test('equipped wrist stays aligned with the forearm through idle and gait',()=>{
   assert.ok(direction[1]>Math.cos(Math.PI/36));
  }
 });
+
+test('can throw winds up, extends and recovers without breaking the stride',()=>{
+ const opts={phase:.33,weight:1,equipped:true};
+ const base=fk(poseFrame(rig,opts));
+ const frames=[.18,.32,.64].map(castTime=>fk(poseFrame(rig,{...opts,castTime})));
+ const [wind,release,rest]=frames;
+ assert.ok(wind.hand_l.p[1]>base.hand_l.p[1]+.3);
+ assert.ok(release.hand_l.p[2]>wind.hand_l.p[2]+.3);
+ near(distance(rest.hand_l.p,base.hand_l.p),0,.0001);
+ for(const frame of frames)for(const side of ['l','r']){
+  assert.deepEqual(frame['foot_'+side].p,base['foot_'+side].p);
+ }
+});

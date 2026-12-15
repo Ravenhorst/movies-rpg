@@ -1,4 +1,4 @@
-# Movies RPG – 0.1.2
+# BÉČKO: THE RPG – Alpha 0.1.3
 Technologický prototyp 3D RPG. Vizuální scéna vychází z předchozího sandboxu. Ovládání je nyní ve stylu klasických izometrických ARPG. Název hry ani obsah nejsou definitivní.
 
 ## Windows – spuštění

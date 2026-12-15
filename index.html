@@ -1,10 +1,49 @@
-<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Movies RPG · 3D Sandbox</title></head><body>
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BÉČKO: THE RPG · Tech Demo</title></head><body data-stage="menu">
+<main id="intro">
+  <section id="title-screen">
+    <img src="./assets/intro/logo.png" alt="BÉČKO: THE RPG – TECH DEMO" fetchpriority="high">
+    <div id="launch">
+      <button id="start-demo">Spustit demo</button>
+      <label><input id="silent-start" type="checkbox" autocomplete="off">Spustit bez zvuků</label>
+    </div>
+    <div id="preload" hidden>
+      <div><span id="loadtext" role="status"></span><span id="load-percent"></span></div>
+      <progress id="load-bar" aria-label="Načítání dema" max="100" value="0"></progress>
+      <button id="retry" hidden>Zkusit znovu</button>
+    </div>
+  </section>
+  <section id="dialogue" hidden>
+    <img id="david" data-src="./assets/intro/npc1_david.png" alt="David">
+    <img id="hero" data-src="./assets/intro/hero.png" alt="Hrdina" hidden>
+    <button id="advance" aria-live="polite">
+      <strong id="speaker"></strong>
+      <span id="line"></span>
+      <span id="next">Pokračovat</span>
+    </button>
+    <img id="kara" data-src="./assets/intro/npc2_kara.png" alt="Kára">
+  </section>
+</main>
+<div id="game" inert>
+<div id="mission" class="panel" aria-live="polite">Cíl: Zabij Jiřího Káru <b><span id="score">0</span>/<span id="goal">10</span></b></div>
+<button id="exit-demo" hidden>Ukončit hru</button>
 <canvas id="view" tabindex="0" aria-label="3D testovací scéna"></canvas>
-<header><div class="eyebrow">VÝVOJOVÁ SCÉNA</div><h1>3D Sandbox</h1><p>Test pohybu, útoků a hotbaru.</p></header>
 <div id="stats" class="panel"><span id="fps">— FPS</span><span id="mode">Izometrická</span><span id="backend">WebGL</span><span id="hero-status">Model: …</span></div>
-<div id="controls" class="panel"><div><b>Levé tlačítko</b> Pohyb (kliknutí / držení)</div><div><b>Pravé tlačítko</b> Sek mečem (kliknutí / držení)</div><div><b>1</b> Fireball &nbsp; <b>2–9</b> Volné sloty</div><div><b>Otáčení</b> Táhnout kolečkem nebo Shift + kolečko</div><div><b>Kolečko</b> Zoom &nbsp; <b>L</b> Světlo &nbsp; <b>F</b> Celá obrazovka</div></div>
-<aside class="panel" id="settings"><label class="brightness">Jas <input type="range" min="0" max="100" value="36" id="brightness"><output for="brightness" id="brightnessValue">36 %</output></label><button id="light">Přisvětlení</button><label>Kvalita <select id="quality"><option value="high" selected>Vysoká</option><option value="medium">Střední</option><option value="low">Nízká</option></select></label></aside>
-<nav id="hotbar" aria-label="Hotbar schopností"><button type="button" class="hotbar-slot filled" data-slot="1" title="1 – Fireball" aria-label="1 – Fireball"><span class="slot-key">1</span><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ff6b25" d="M19 2c2 8-2 10 4 14 2-2 2-5 2-7 5 5 6 12 2 17-5 6-16 6-20 0C1 17 10 12 11 7c1 5 3 6 4 6 3-3 4-7 4-11Z"/><path fill="#ffe3a1" d="M17 15c1 4 6 5 5 9-1 5-10 5-11 0-1-3 3-5 6-9Z"/></svg></button><button type="button" class="hotbar-slot" data-slot="2" title="2 – Prázdný slot" aria-label="2 – Prázdný slot"><span class="slot-key">2</span></button><button type="button" class="hotbar-slot" data-slot="3" title="3 – Prázdný slot" aria-label="3 – Prázdný slot"><span class="slot-key">3</span></button><button type="button" class="hotbar-slot" data-slot="4" title="4 – Prázdný slot" aria-label="4 – Prázdný slot"><span class="slot-key">4</span></button><button type="button" class="hotbar-slot" data-slot="5" title="5 – Prázdný slot" aria-label="5 – Prázdný slot"><span class="slot-key">5</span></button><button type="button" class="hotbar-slot" data-slot="6" title="6 – Prázdný slot" aria-label="6 – Prázdný slot"><span class="slot-key">6</span></button><button type="button" class="hotbar-slot" data-slot="7" title="7 – Prázdný slot" aria-label="7 – Prázdný slot"><span class="slot-key">7</span></button><button type="button" class="hotbar-slot" data-slot="8" title="8 – Prázdný slot" aria-label="8 – Prázdný slot"><span class="slot-key">8</span></button><button type="button" class="hotbar-slot" data-slot="9" title="9 – Prázdný slot" aria-label="9 – Prázdný slot"><span class="slot-key">9</span></button></nav>
-<div id="loading"><div><div class="eyebrow">TECHNOLOGICKÝ PROTOTYP</div><h2 id="loadtitle">Načítám 3D engine…</h2><p id="loadtext">Inicializace lokální 3D scény.</p></div></div>
+<div id="controls" class="panel"><div><b>Levé tlačítko</b> Pohyb (kliknutí / držení)</div><div><b>Pravé tlačítko</b> Úder (kliknutí / držení)</div><div><b>1</b> Hod pivem &nbsp; <b>2</b> Meč &nbsp; <b>3</b> Světelný meč &nbsp; <b>4</b> Pálka</div><div><b>Otáčení</b> Táhnout kolečkem nebo Shift + kolečko</div><div><b>Kolečko</b> Zoom &nbsp; <b>L</b> Světlo &nbsp; <b>F</b> Celá obrazovka</div></div>
+<aside class="panel" id="settings"><label class="blade-picker">Barva meče<span aria-hidden="true"></span><input id="blade-color" type="color" value="#155eff" aria-label="Barva světelného meče" title="Vybrat barvu světelného meče"></label><label class="brightness">Jas <input type="range" min="0" max="100" value="30" id="brightness"><output for="brightness" id="brightnessValue">30 %</output></label><button id="light">Přisvětlení</button><label>Kvalita <select id="quality"><option value="high" selected>Vysoká</option><option value="medium">Střední</option><option value="low">Nízká</option></select></label></aside>
+<nav id="hotbar" aria-label="Hotbar schopností"><button type="button" class="hotbar-slot filled" data-slot="1" title="1 – Hod plechovkou piva" aria-label="1 – Hod plechovkou piva"><span class="slot-key">1</span><span class="item-art" aria-hidden="true"></span></button><button type="button" class="hotbar-slot filled" data-slot="2" title="2 – Meč" aria-label="2 – Meč"><span class="slot-key">2</span><span class="item-art" aria-hidden="true"></span></button><button type="button" class="hotbar-slot filled" data-slot="3" title="3 – Světelný meč" aria-label="3 – Světelný meč"><span class="slot-key">3</span><span class="item-art" aria-hidden="true"></span></button><button type="button" class="hotbar-slot filled" data-slot="4" title="4 – Baseballová pálka" aria-label="4 – Baseballová pálka"><span class="slot-key">4</span><span class="item-art" aria-hidden="true"></span></button><button type="button" class="hotbar-slot" data-slot="5" title="5 – Prázdný slot" aria-label="5 – Prázdný slot"><span class="slot-key">5</span></button><button type="button" class="hotbar-slot" data-slot="6" title="6 – Prázdný slot" aria-label="6 – Prázdný slot"><span class="slot-key">6</span></button><button type="button" class="hotbar-slot" data-slot="7" title="7 – Prázdný slot" aria-label="7 – Prázdný slot"><span class="slot-key">7</span></button><button type="button" class="hotbar-slot" data-slot="8" title="8 – Prázdný slot" aria-label="8 – Prázdný slot"><span class="slot-key">8</span></button><button type="button" class="hotbar-slot" data-slot="9" title="9 – Prázdný slot" aria-label="9 – Prázdný slot"><span class="slot-key">9</span></button></nav>
+
+</div>
+<button id="toggle-mute" type="button" aria-label="Vypnout zvuk" title="Vypnout zvuk">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+    <path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+    <path class="slash" d="M4 3l16 18" stroke="#10151d" stroke-width="5"/>
+    <path class="slash" d="M4 3l16 18"/>
+  </svg>
+</button>
+<section id="judgment">
+  <h1><span>Zaútočil jsi na vyšší moc. Vyšší moc odpověděla.</span>Tvá existence byla ukončena.</h1>
+  <button id="back-menu">Vrátit se do menu</button>
+</section>
 <div id="version-corner">Alpha <span id="version"></span></div>
 <script type="module" src="/src/main.ts"></script></body></html>

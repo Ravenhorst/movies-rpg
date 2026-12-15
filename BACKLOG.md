@@ -1,4 +1,16 @@
 # Backlog
+
+## Alpha 0.1.3 – úvodní menu tech dema
+
+- [x] Zvýšit verzi z 0.1.2 na 0.1.3 a synchronizovat soubory vydání.
+- [x] Po otevření hry zobrazit jako první úvodní menu.
+- [x] Nad tlačítko umístit dodané logo „Rumové RPG – TECH DEMO“ z přílohy zadání.
+- [x] Přidat tlačítko „Spustit demo“, kterým hráč zahájí demo.
+- [x] V pravém rohu menu zobrazit aktuální verzi včetně předpony „Alpha“, tedy „Alpha 0.1.3“.
+
+- [x] Rozhovor Davida s Károu na černém pozadí a probuzení hrdiny nad rozmazanou scénou.
+
+## Další úkoly
 - [ ] První instalace npm a vytvoření package-lock.json.
 - [ ] Spustit npm run check a npm run build.
 - [ ] Ověřit 3D scénu, kameru, pohyb, kolize, den/noc a FPS.

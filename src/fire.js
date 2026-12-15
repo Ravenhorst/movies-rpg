@@ -48,9 +48,9 @@ export function createFire(B,scene,position,scale,seed,layer=0){
  // Smaller plumes around the logs give the fire depth as the camera rotates.
  const plumes=[];
  function plume(origin,size,phase,intensity){
-  const flame=B.MeshBuilder.CreatePlane('flame',{width:size*1.28,height:size*1.64},scene);
-  flame.position=origin.add(new V(0,.645*size,0));
-  flame.billboardMode=B.Mesh.BILLBOARDMODE_ALL;
+  const flame=B.MeshBuilder.CreatePlane('flame',{width:center?size*1.28:.34,height:center?size*1.64:.94},scene);
+  flame.position=origin.add(new V(0,center ? .645*size:.383,0));
+  flame.billboardMode=center?B.Mesh.BILLBOARDMODE_ALL:B.Mesh.BILLBOARDMODE_Y;
   flame.isPickable=false;
   const shader=new B.ShaderMaterial('flame light',scene,{vertexSource,fragmentSource},
    {attributes:['position','uv'],uniforms:['worldViewProjection','time','intensity'],needAlphaBlending:true});
@@ -61,15 +61,15 @@ export function createFire(B,scene,position,scale,seed,layer=0){
   flame.material=shader;
   plumes.push({flame,shader,phase});
  }
- plume(position,scale,0,center ? .84:1);
+ plume(position,scale,0,center ? .84:1.55);
  if(center)for(let i=0;i<5;i++){
   const a=i*Math.PI*2/5;
   plume(position.add(new V(.59*Math.cos(a),0,.59*Math.sin(a))),1.02+.26*Math.sin(4*a),i*2.37+1,.63);
  }
- const light=new B.PointLight(center?'bonfire':'torch',position.add(new V(0,.64*scale,0)),scene);
+ const light=new B.PointLight(center?'bonfire':'torch',position.add(new V(0,center ? .64*scale:.44,0)),scene);
  light.includeOnlyWithLayerMask=layer;
  light.diffuse=new B.Color3(1,.32,.068);
- light.specular=new B.Color3(1,.52,.18);
+ light.specular=new B.Color3(1,.52,.18).scale(center?1:.17);
  light.range=center?7.2:4.7;
  const sparks=new B.ParticleSystem('embers',center?110:14,scene);
  const tex=new B.DynamicTexture('spark',32,scene,false);
@@ -78,10 +78,11 @@ export function createFire(B,scene,position,scale,seed,layer=0){
  ctx.fillStyle=glow;ctx.fillRect(0,0,32,32);tex.update();tex.hasAlpha=true;
  sparks.particleTexture=tex;
  sparks.emitter=position;
- sparks.minEmitBox=new V(-.26,0,-.26).scale(scale);
- sparks.maxEmitBox=new V(.26,.12,.26).scale(scale);
+ const radius=center ? .26*scale:.091;
+ sparks.minEmitBox=new V(-radius,0,-radius);
+ sparks.maxEmitBox=new V(radius,.12*scale,radius);
  sparks.direction1=new V(-.32,.68,-.32);sparks.direction2=new V(.32,1.5,.32);
- sparks.minEmitPower=scale*.7;sparks.maxEmitPower=scale*1.3;
+ sparks.minEmitPower=center?scale*.7:.26;sparks.maxEmitPower=center?scale*1.3:.43;
  sparks.minLifeTime=.38;sparks.maxLifeTime=1.32;sparks.emitRate=center?52:8;
  sparks.minSize=.009;sparks.maxSize=center?.031:.025;
  sparks.color1=new B.Color4(2,.8,.2,1);sparks.color2=new B.Color4(1,.28,.01,1);

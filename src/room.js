@@ -1,7 +1,7 @@
 import {createFire} from './fire.js';
 
-// Four wall pairs. A quadrant sees the two adjacent walls, plus three
-// global lights. Leave uniform blocks for the material, mesh and scene.
+// Register the global lights first so the WebGL material light budget
+// always includes the hearth, even when the blade is lit.
 export const roomLightLimit=7;
 export const torchLayers=(x,z)=>(x>0?2:8)|(z>0?1:4);
 export const halfRoom=7;
@@ -108,7 +108,8 @@ export function buildRoom(B,scene,mat,random){
   }
   node.rotation.y=rotation;batch=[];return node;
  }
- const sides=[];
+ const blaze=createFire(B,scene,new V(0,.72,0),2.18,0);
+ const sides=[],firePositions=[{x:0,z:0}];
  for(let i=0;i<4;i++){
   const angle=i*Math.PI/2,dx=Math.round(Math.sin(angle)),dz=Math.round(Math.cos(angle));
   box(trim,0,.115,7,14.4,.23,.62);
@@ -152,9 +153,12 @@ export function buildRoom(B,scene,mat,random){
    drum(wood,x,1.79,5.99,.082,.82,.13,10);
    drum(iron,x,2.11,5.99,.15,.28,.31,10);
    for(const y of [2.01,2.235])drum(brass,x,y,5.99,y>2.1?.33:.20,.04);
-   fires.push(createFire(B,scene,new V(x*dz+5.99*dx,2.24,5.99*dz-x*dx),.82,i*3+x,1<<i));
+   const flamePosition=new V(x*dz+5.99*dx,2.24,5.99*dz-x*dx);
+   firePositions.push(flamePosition);
+   fires.push(createFire(B,scene,flamePosition,.82,i*3+x,1<<i));
   }
-  sides.push({dx,dz,wall:finish('arcade',angle,1<<i),fires});
+  const arcade=finish('arcade',angle,1<<i);
+  sides.push({dx,dz,wall:arcade,geometry:arcade.getChildMeshes(),fires});
  }
  for(const [d,h,y,m] of [[2.88,.12,.06,trim],[2.65,.14,.18,iron],[2.5,.1,.3,brass],[2.45,.22,.415,trim],[2.51,.07,.55,iron],[2.18,.06,.57,coal]])drum(m,0,y,0,d,h,d,32);
  for(const diameter of [3.42,3.58,4.94]){
@@ -178,16 +182,15 @@ export function buildRoom(B,scene,mat,random){
   log.rotation.z=.92+random()*.34;log.rotation.y=a+1.18+random()*.69;
  }
  finish('hearth');
- const blaze=createFire(B,scene,new V(0,.72,0),2.18,0);
  let clock=0;
- return (dt,camera)=>{
+ return {walls:sides,firePositions,update(dt,camera){
   clock+=dt;blaze(clock);
   for(const side of sides){
    const visible=camera.position.x*side.dx+camera.position.z*side.dz<6.85;
    side.wall.setEnabled(visible);
    for(const fire of side.fires)fire(clock,visible);
   }
- };
+ }};
 }
 
 export function contactShade(B,scene,actors){
